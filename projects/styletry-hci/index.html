@@ -34,8 +34,8 @@
 <p class="subtitle">If I remove my photo, what happens to the points marking my shoulders?</p>
 <p class="status">Working prototype · Three proposed studies · No participant results</p>
 <p>In StyleTry, a shopper can see a shirt move with their shoulders. To draw the shirt, the software estimates where each shoulder is and represents it as a pair of numbers. I’m curious whether shoppers think of those coordinates as something a service could keep separately from the picture.</p>
-<p>My original academic project was a shopping application with a React interface, a Spring Boot backend and a PostgreSQL database. I independently extended the fitting room to explore camera privacy. I added a way to try pose estimation on a sample mannequin, two camera notices and a practice task. The public demo runs as a static site and draws the overlay with HTML Canvas.</p>
-<div class="links"><a href="https://nishanadhkl.github.io/styletry-hci/">Open the prototype ↗</a><a href="https://nishanadhkl.github.io/styletry-hci/#/research">Pilot proposal</a><a href="https://github.com/nishanadhkl/styletry-hci">Source code</a></div>
+<p>I built the original shopping application with React, Spring Boot and PostgreSQL. For my independent HCI extension, I added a camera status panel, a sample pose task and a simulation where visitors can compare two notices without a webcam.</p>
+<div class="links"><a href="https://nishanadhkl.github.io/styletry-hci/">Open the prototype ↗</a><a href="https://nishanadhkl.github.io/styletry-hci/#/research/practice?order=AB">Compare the notices</a><a href="https://nishanadhkl.github.io/styletry-hci/#/research">Proposed pilot</a><a href="https://github.com/nishanadhkl/styletry-hci">Source code</a></div>
 </header>
 <section id="questions">
 <h2>What does removing a photo mean?</h2>
@@ -45,12 +45,12 @@
 <div class="rq">
 <p><strong>RQ1</strong> What do shoppers think remains after removing a photo or stopping video? <a href="#study1">Interview and sketch</a></p>
 <p><strong>RQ2</strong> How does changing the recipient or purpose affect acceptance of landmark reuse? <a href="#study2">Paired vignettes</a></p>
-<p><strong>RQ3</strong> Do headings help people explain a notice and make a choice consistent with their preferences? <a href="#study3">Notice comparison</a></p>
+<p><strong>RQ3</strong> Does notice layout change what people remember about camera use, how they operate the controls or how much they trust the explanation? <a href="#study3">Notice comparison</a></p>
 </div>
 </section>
 <section id="flow">
 <h2>Inside one preview</h2>
-<p>Choose a step to follow the black top from a sample image to the finished preview. This example uses saved images of a mannequin. It never opens your camera.</p>
+<p>MediaPipe Pose estimates shoulder and hip positions in the browser. Their spacing guides the width of the garment drawn on HTML Canvas. Step through the saved mannequin images below or <a href="https://nishanadhkl.github.io/styletry-hci/#/try/blackTop">run pose detection on the sample</a>. Neither requires a webcam.</p>
 <fieldset id="steps"><legend>Preview stage</legend>
 <label><input type="radio" name="stage" checked>1. Image</label>
 <label><input type="radio" name="stage">2. Browser</label>
@@ -121,26 +121,33 @@
 <h3>Explain the camera at the point of choice</h3>
 <p>I wanted someone to be able to find the answer to “How do I stop this?” before starting video. To explore how presentation affects that choice <a href="#r3">[3]</a>, I kept the words constant and changed how they’re grouped. I don’t yet know whether the headings help.</p>
 <figure>
-<div class="notices"><img src="notice-a.png" width="480" height="386" alt="A. The camera notice in paragraphs with Cancel and Start Camera actions."><img src="notice-b.png" width="480" height="440" alt="B. The same notice with Purpose, Processing, Control and Leaving emphasized."></div>
-<figcaption>Camera notices from the simulated task. Both explain local processing, the absence of audio, how to stop capture and when the preview clears.</figcaption>
+<div class="notices">
+<a href="notice-a.png"><img src="notice-a.png" width="608" height="474" alt="Enlarge A. One paragraph explains how the camera preview works."></a>
+<a href="notice-b.png"><img src="notice-b.png" width="608" height="678" alt="Enlarge B. The same words grouped under Purpose, Processing, Sharing, Retention, Control and Leaving."></a>
+</div>
+<figcaption>A uses a paragraph. B uses six headings. Both explain that the app uses frames and pose points in memory without keeping a recording or pose history. Select either notice to enlarge it.</figcaption>
 </figure>
-<p><a href="https://nishanadhkl.github.io/styletry-hci/#/research/practice?order=AB">Compare the notices without a camera</a></p>
+<p><a href="https://nishanadhkl.github.io/styletry-hci/#/research/practice?order=AB">Try paragraph first</a> · <a href="https://nishanadhkl.github.io/styletry-hci/#/research/practice?order=BA">Try label first</a></p>
+<h3>Show when capture ends</h3>
+<p>The camera panel shows when a stream is live or interrupted. The <a href="https://nishanadhkl.github.io/styletry-hci/#/privacy">Privacy Center</a> explains how to change site permissions and shows what the model does with a frame.</p>
+<p>In <a href="https://github.com/nishanadhkl/styletry-hci/blob/7009ce4c956f9f2d8f336e7cd39fceb06f3a2c40/frontend/tests/privacy.mjs">Playwright tests</a>, all simulated video tracks stopped in four scenarios — pressing Stop Camera, switching to photo mode, hiding the page and navigating away. On a MacBook, the camera light went out after a manual stop and after switching tabs. Whether people understand what the browser can still remember remains an open question.</p>
 <h3>Keep outfit suggestions separate from pose</h3>
 <p>Catalog rules use garment categories and colors. Would a shopper expect changing their posture to change the ranking?</p>
 </section>
 <section id="method">
 <h2>Three proposed studies</h2>
-<p>The prototype includes a camera-free practice task and two notices. The <a href="https://nishanadhkl.github.io/styletry-hci/#/research">pilot plan</a> covers the notice comparison. These exercises collect no responses. I have no participant results.</p>
+<p>Only the notice comparison has a <a href="https://nishanadhkl.github.io/styletry-hci/#/research">pilot protocol</a>. The interviews and vignettes are ideas for further work. The demo collects no responses. I have no participant results.</p>
 <h3 id="study1">RQ1 · Mental-model interviews</h3>
 <p>I’d invite adults who shop online to walk through a mock session. Before explaining the model, I’d ask them to sketch or describe where each item goes after removal or stopping. I’d code interview transcripts for data types, recipients and expected retention, distinguishing uncertainty from explicit predictions. I’d compare those predictions with a documented test of the same controls.</p>
 <h3 id="study2">RQ2 · Contextual integrity vignettes</h3>
 <p>Using interview language and a vignette approach <a href="#r4">[4]</a>, I’d vary either recipient or purpose within each pair, holding the information and retention period constant. I’d randomize order, ask about expectedness and acceptability separately, then compare paired ratings and reasons. A difference would describe judgments in these scenarios, with no direct measure of actual sharing.</p>
 <h3 id="study3">RQ3 · Comparing privacy notices</h3>
-<p>I’d first ask a new group when they would use a camera. Half would see paragraphs first and half headings first. After each simulated choice, I’d score explanations against the notice and compare choices with stated preferences. Either decision could match. I’d analyze first exposures separately to check for learning and ask about landmarks separately because the notices don’t explain their retention.</p>
+<p>I’d invite 6–8 adults to individual 15-minute sessions, alternating which layout comes first. After each notice, I’d ask where video is processed, whether the shop receives frames, whether a recording is saved and how to stop capture. I’d score one point per correct answer and compare first attempts separately to check for practice effects.</p>
+<p>I’d also observe whether people can decline, start and stop the simulation without help. I’d compare their ratings of control, trust and ease of use with their explanations. After both rounds, I’d ask what they think happens to pose points and camera permission.</p>
 </section>
 <section id="contributions">
 <h2>Expected research contributions</h2>
-<p>I’d aim to produce a vocabulary for describing how shoppers distinguish images from derived data, a set of paired scenarios for testing when expectations and preferences diverge, and evidence on whether layout alone helps people act on their preferences. The same questions could guide a fitness app that deletes a workout but keeps an inferred activity pattern.</p>
+<p>I’d aim to produce a vocabulary for describing how shoppers distinguish images from derived data, a set of paired scenarios for testing when expectations and preferences diverge, and evidence on whether layout alone helps people explain and control camera use. The same questions could guide a fitness app that deletes a workout but keeps an inferred activity pattern.</p>
 </section>
 <section id="limits">
 <h2>Limits and next steps</h2>
