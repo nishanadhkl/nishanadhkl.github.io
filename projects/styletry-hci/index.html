@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleTry-HCI · Camera privacy in a virtual fitting room · Nishana Dhakal</title>
+<link rel="icon" href="../../mark.svg">
+<meta name="description" content="What do shoppers expect to happen to body landmarks when they remove a photo? A working virtual fitting room, annotated example and proposed HCI study by Nishana Dhakal.">
+<link rel="stylesheet" href="../../portfolio.css">
+<script defer src="examples.js"></script>
+</head>
+<body class="study">
+<a class="skip" href="#overview">Skip to case study</a>
+<aside>
+<a class="author" href="../../">← Nishana Dhakal</a>
+<nav aria-label="Case study">
+<a href="#overview">StyleTry-HCI</a>
+<a href="#questions">Research questions</a>
+<a href="#flow">Inside the preview</a>
+<a href="#scenarios">Privacy scenarios</a>
+<a href="#design">Design decisions</a>
+<a href="#method">Proposed study</a>
+<a href="#limits">Limits and next steps</a>
+<a href="#references">References</a>
+</nav>
+<a href="../../#project">All projects</a>
+</aside>
+<main id="overview">
+<header>
+<small>Case study · Human–computer interaction · Usable privacy</small>
+<h1>StyleTry-HCI</h1>
+<p class="subtitle">If I remove my photo, what happens to the points marking my shoulders?</p>
+<p class="status">Working prototype · Proposed study · No participant results</p>
+<p>In StyleTry, a shopper can see a shirt move with their shoulders. To draw the shirt, the software estimates where each shoulder is and represents it as a pair of numbers. I’m curious whether shoppers think of those coordinates as something a service could keep separately from the picture.</p>
+<p>My original academic project was a shopping application with a React interface, a Spring Boot backend and a PostgreSQL database. I independently extended the fitting room to explore camera privacy. I added a way to try pose estimation on a sample mannequin, two camera notices and a practice task. The public demo runs as a static site and draws the overlay with HTML Canvas.</p>
+<div class="links"><a href="https://nishanadhkl.github.io/styletry-hci/">Open the prototype ↗</a><a href="https://nishanadhkl.github.io/styletry-hci/#/research">Pilot proposal</a><a href="https://github.com/nishanadhkl/styletry-hci">Source code</a></div>
+</header>
+<section id="questions">
+<h2>What does “Allow” mean to a shopper?</h2>
+<p>A browser asks for permission to use the camera. The same prompt could appear for a fitting room that discards each frame and one that saves a history of body positions. Even a promise to delete every photo leaves the second possibility open.</p>
+<p>I’d start with a person’s <em>mental model</em>, the explanation they use to predict what the software will do <a href="#r2">[2]</a>. If someone says “it stays with me,” I’d ask what “it” means. They might mean the photo, the finished preview or both.</p>
+<p>Contextual integrity gives me a way to ask a different question about the same example <a href="#r1">[1]</a>. Imagine a shopper lets a retailer use shoulder positions to place a jacket during one visit. Would the shopper still welcome that exchange if the retailer used those positions to choose ads? The people and the information stay the same. The purpose changes.</p>
+<ol>
+<li>Which information do shoppers think remains after they remove a photo or stop the camera?</li>
+<li>How does changing the recipient or purpose affect whether shoppers find reuse of pose landmarks acceptable?</li>
+<li>Does grouping the camera notice under headings help people explain what happens to landmarks and choose a preview mode consistent with their wishes?</li>
+</ol>
+</section>
+<section id="flow">
+<h2>Inside one preview</h2>
+<p>Choose a step to follow the black top from a sample image to the finished preview. This example uses saved images of a mannequin. It never opens your camera.</p>
+<fieldset id="steps"><legend>Preview stage</legend>
+<label><input type="radio" name="stage" checked>1. Image</label>
+<label><input type="radio" name="stage">2. Browser</label>
+<label><input type="radio" name="stage">3. Landmarks</label>
+<label><input type="radio" name="stage">4. Placement</label>
+<label><input type="radio" name="stage">5. Preview</label>
+</fieldset>
+<div class="diagram">
+<svg viewBox="0 0 400 600" role="img" aria-labelledby="scene">
+<title id="scene">Sample mannequin before the garment is added</title>
+<image id="sample" href="raw.png" width="400" height="600"/>
+<g id="frame" visibility="hidden" stroke="#164775" stroke-width="5" fill="none" stroke-dasharray="10 6"><rect x="4" y="4" width="392" height="592"/></g>
+<g id="points" visibility="hidden" fill="#ffdd67" stroke="#0d3149" stroke-width="4">
+<path d="M153 143L242 147L231 290H176Z" fill="none" stroke="#ffdd67"/>
+<circle cx="153" cy="143" r="8"/><circle cx="242" cy="147" r="8"/><circle cx="176" cy="290" r="8"/><circle cx="231" cy="290" r="8"/>
+</g>
+<g id="box" visibility="hidden" stroke="#bd4314" stroke-width="5" fill="none" stroke-dasharray="10 5"><rect x="135" y="100" width="124" height="164"/></g>
+</svg>
+<div aria-live="polite" aria-atomic="true" id="explanation">
+<h3>Sample image</h3><p>The browser reads the sample mannequin and decodes it into pixels for the preview.</p>
+<dl><dt>Where and how long</dt><dd>The sample is a public site asset. Your browser may cache it.</dd>
+<dt>Your choice</dt><dd>Use the sample instead of a personal photo or video.</dd>
+<dt>Evidence</dt><dd>Mannequin captured from the sample task in the public demo.</dd></dl>
+</div>
+</div>
+<p class="note">The original and finished images come from StyleTry. I added the outlines and four points here using a sample model run and the garment drawing coordinates. The points mark shoulders and hips. The dashed garment box includes transparent padding.</p>
+<div class="links"><a href="https://nishanadhkl.github.io/styletry-hci/#/try/blackTop">Try the black top</a><a href="https://nishanadhkl.github.io/styletry-hci/#/project">Implementation and checks</a></div>
+</section>
+<section id="scenarios">
+<h2>Would one change matter?</h2>
+<p>Try changing just the recipient. Then keep that recipient and change the purpose. Which change, if either, makes you reconsider?</p>
+<p class="note"><strong>Hypothetical examples only.</strong> These settings describe imagined services. They do not change StyleTry. This page neither records nor sends your choices.</p>
+<fieldset id="conditions"><legend>Imagine a fitting room</legend>
+<label>Information<select><option>Original photograph</option><option selected>Pose landmarks</option><option>Clothing preferences</option></select></label>
+<label>Recipient<select><option>Your device</option><option>Retailer</option><option>Third-party analytics provider</option></select></label>
+<label>Purpose<select><option>Virtual fitting</option><option>Personalized recommendations</option><option>Product analytics</option><option>AI model training</option><option>Advertising</option></select></label>
+<label>Retention<select><option>Current session</option><option>30 days</option><option>Indefinitely</option></select></label>
+</fieldset>
+<p id="scenario" aria-live="polite" aria-atomic="true">Your device would use your pose landmarks for virtual fitting and keep them only for this session.</p>
+<p>Someone might welcome a retailer remembering a favorite color yet feel differently about the same retailer keeping a record of their posture. The relationship with whoever receives the information can matter even when the camera itself stays the same <a href="#r5">[5]</a>.</p>
+</section>
+<section id="design">
+<h2>Decisions I made in the prototype</h2>
+<h3>Give people a useful way to decline</h3>
+<p>Someone might want to see how the overlay works before sharing an image. Quick Preview lets them dress a mannequin, and the sample pose task runs the model locally. I still need to check whether someone who cancels the camera notice can find those options unaided.</p>
+<h3>Explain the camera at the point of choice</h3>
+<p>I wanted someone to be able to find the answer to “How do I stop this?” before starting video. To explore how presentation affects that choice <a href="#r3">[3]</a>, I kept the words constant and changed how they’re grouped. I don’t yet know whether the headings help.</p>
+<figure>
+<div class="notices"><img src="notice-a.png" width="480" height="386" alt="A. The camera notice in paragraphs with Cancel and Start Camera actions."><img src="notice-b.png" width="480" height="440" alt="B. The same notice with Purpose, Processing, Control and Leaving emphasized."></div>
+<figcaption>Camera notices from the simulated task. Both explain local processing, the absence of audio, how to stop capture and when the preview clears.</figcaption>
+</figure>
+<p><a href="https://nishanadhkl.github.io/styletry-hci/#/research/practice?order=AB">Compare the notices without a camera</a></p>
+<h3>Make the end of a session visible</h3>
+<p>A blank preview can be ambiguous. Stop Camera ends capture, and hiding the tab also stops it. Remove Photo clears the photo preview. The <a href="https://nishanadhkl.github.io/styletry-hci/#/privacy">Privacy Center</a> explains the controls. I’d ask what a shopper thinks is still available afterward, including any camera permission the browser remembers.</p>
+<h3>Explain where a recommendation came from</h3>
+<p>The outfit score appears beside a body image. That proximity could suggest a personal fit score. The explanation shows how catalog rules use garment categories and colors. The ranking never uses pose. I’d ask a shopper whether changing their pose should change the ranking, and why.</p>
+</section>
+<section id="method">
+<h2>How I’d study this</h2>
+<p>The existing pilot plan compares notice layouts. I’d extend it in stages, starting with the vocabulary people use. The exercises above illustrate the questions. They don’t enroll anyone in a study.</p>
+<h3>1. Ask before explaining</h3>
+<p>I’d invite adults who shop online to walk through a mock fitting session with the mannequin. Before showing the diagram, I’d ask them to draw or describe what happens when the preview closes. I’d code mentions of pictures, coordinates, recipients and deletion, keeping “unsure” separate from an incorrect prediction.</p>
+<h3>2. Compare pairs of short scenarios</h3>
+<p>Following a vignette approach <a href="#r4">[4]</a>, I’d adapt the examples to participants’ language and vary one condition per pair. I’d rotate presentation order, ask how acceptable each use seems and ask what led to each judgment. I’d compare responses within each pair and look for cases where the reasons differ despite identical ratings.</p>
+<h3>3. Test the notices</h3>
+<p>With a fresh group, I’d first ask under what conditions they would use a camera. Each person would try both simulated notices, with half seeing the paragraph first. I’d score their explanations against the documented behavior and compare their choices with the preferences they gave earlier. I’d check first responses separately because the first notice could teach someone how to answer the second. Either declining or proceeding can be consistent with a preference.</p>
+</section>
+<section id="limits">
+<h2>Limits and next steps</h2>
+<p>This educational prototype places a flat image on estimated points. A cropped or angled view can shift the overlay. Shoulder coordinates can reveal something about posture, but they don’t establish body measurements or clothing size. A simulated choice may carry less weight than a decision about one’s own photo.</p>
+<p>In the demo paths I checked, the browser sent no pictures or pose points to a shopping API. The host can receive ordinary page requests. Loading a model from another provider would introduce another recipient of request metadata. I’d recheck network behavior after dependency changes and distinguish those requests from image transfers.</p>
+<p>Before recruitment I’d seek the appropriate ethics review and informed consent, allow people to skip questions, and use sample images only. I’d retain only the responses needed for analysis under a stated deletion plan. I’d offer verbal and keyboard alternatives to drawing and test the explanations with screen reader users.</p>
+<p>I hope to identify which distinctions between pictures and derived information deserve space in a short notice. If headings alone leave those distinctions unclear, I’d test a short explanation with an annotated image. A similar question arises in fitness apps. When someone deletes a workout, do they expect the app to forget the activity patterns it learned?</p>
+</section>
+<section id="references">
+<h2>Selected references</h2>
+<ol>
+<li id="r1">Helen Nissenbaum. <a href="https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/">Privacy as Contextual Integrity</a>. Washington Law Review 79, 2004.</li>
+<li id="r2">Ruogu Kang, Laura Dabbish, Nathaniel Fruchter and Sara Kiesler. <a href="https://www.usenix.org/conference/soups2015/proceedings/presentation/kang">“My Data Just Goes Everywhere:” User Mental Models of the Internet and Implications for Privacy and Security</a>. SOUPS, 2015.</li>
+<li id="r3">Florian Schaub, Rebecca Balebako, Adam L. Durity and Lorrie Faith Cranor. <a href="https://www.usenix.org/conference/soups2015/proceedings/presentation/schaub">A Design Space for Effective Privacy Notices</a>. SOUPS, 2015.</li>
+<li id="r4">Noah Apthorpe, Sarah Varghese and Nick Feamster. <a href="https://www.usenix.org/conference/usenixsecurity19/presentation/apthorpe">Evaluating the Contextual Integrity of Privacy Regulation: Parents’ IoT Toy Privacy Norms Versus COPPA</a>. USENIX Security, 2019.</li>
+<li id="r5">Julia Bernd, Ruba Abu-Salma, Junghyun Choy and Alisa Frik. <a href="https://www.usenix.org/conference/soups2022/presentation/bernd">Balancing Power Dynamics in Smart Homes: Nannies’ Perspectives on How Cameras Reflect and Affect Relationships</a>. SOUPS, 2022.</li>
+</ol>
+</section>
+<footer><a href="../../">← Nishana Dhakal</a><a href="#overview">Back to top</a></footer>
+</main>
+</body>
+</html>
