@@ -19,24 +19,26 @@
 <main>
 <header>
 <h2>About me</h2>
-<p>For my Bachelor of Computer Applications project at NIST College, Tribhuvan University, I built a virtual fitting room. I’d like to pursue a PhD in human–computer interaction to study how people understand what camera-based apps keep about them.</p>
-<p>When I built the camera preview, I had to decide what to explain before asking for access. A shopper can see a jacket move with their shoulders. How can I make it just as clear what happens to the shoulder coordinates after they stop the camera?</p>
+<p>I studied for a Bachelor of Computer Applications at NIST College, Tribhuvan University. My research interests are human–computer interaction, usable privacy and security, and human-centered AI.</p>
+<p>How can people understand and exercise meaningful control over intelligent systems that collect and derive information about them?</p>
+<p>I started asking this while building a virtual fitting room. I could see the photo disappear when I clicked Remove. What would I expect to happen to the points marking my shoulders?</p>
+<a href="projects/styletry-hci/">Explore the StyleTry-HCI case study →</a>
 </header>
 <section id="project">
 <h2>Selected projects</h2>
 <article class="feature" id="styletry">
-<figure><a class="preview" href="projects/styletry-hci/"><img src="fitting-room.png" width="1280" height="1000" alt="Read the StyleTry-HCI case study"></a><figcaption>StyleTry’s camera-free fitting room.</figcaption></figure>
+<figure><a class="preview" href="projects/styletry-hci/"><img src="fitting-room.png" width="1280" height="1000" alt="Read the StyleTry-HCI case study"></a><figcaption>StyleTry’s camera-free fitting room. <a href="fitting-room.png">View full screenshot</a></figcaption></figure>
 <div><small>HCI · Usable privacy · Computer vision</small><h3>StyleTry-HCI</h3><p class="subtitle">Privacy expectations in a virtual fitting room</p>
-<p>I built a virtual fitting room that places clothing on a mannequin, a photo or live video. For photos and video, MediaPipe estimates body landmarks in the browser. I added a sample image so visitors can see how the model works without using their own camera. They can also compare two versions of the camera notice.</p>
-<div class="direction"><h4>Research direction</h4>
-<p>If I remove a photo, do I expect the points marking my shoulders to disappear too? I’d like to ask shoppers to sketch what they think the fitting room keeps, then test whether a short explanation helps them make a camera choice that matches their preferences.</p></div>
+<p>I built a fitting room that places clothing on a mannequin, a photo or live video. MediaPipe estimates body landmarks in the browser. You can follow a sample image through the model and explore what might remain after a preview ends, without using a camera.</p>
 <p class="status">Working prototype · User study proposed · No participant results</p><div class="links"><a href="projects/styletry-hci/">Read the case study →</a><a href="https://nishanadhkl.github.io/styletry-hci/">Try StyleTry</a><a href="https://nishanadhkl.github.io/styletry-hci/#/project">Architecture and tests</a><a href="https://github.com/nishanadhkl/styletry-hci">Source code</a></div>
 </div></article>
 <article class="feature" id="book-haven">
-<a class="preview" href="https://nishanadhkl.github.io/book-haven-lab/"><img src="book-haven.png" width="1280" height="1020" alt="Open Digital Book Haven, showing six illustrated titles and a reading list"></a>
+<figure><a class="preview" href="https://nishanadhkl.github.io/book-haven-lab/"><img src="book-haven.png" width="1280" height="1020" alt="Open Digital Book Haven, showing six illustrated titles and a reading list"></a><figcaption><a href="book-haven.png">View full book lab screenshot</a></figcaption></figure>
 <div><small>Recommender systems · Explainability</small><h3>Digital Book Haven</h3>
 <p>I built an online reading platform and a demo that compares two ways to recommend books. I tried every pair of six starter books, giving me 15 example shelves. For each shelf, I looked at up to three recommendations from each method.</p>
-<p>Across all 15 shelves, 10 of the 12 fictional titles appeared at least once when ranked by similarity, compared with 5 when ranked by rating. I counted each title once per method, even if it appeared on several lists. This tells me how much of this small catalog each method covered. I haven’t tested which suggestions readers found useful. I’d like to see whether explaining a recommendation changes which book someone opens.</p>
+<p>Across all 15 shelves, 10 of the 12 fictional titles appeared at least once when ranked by similarity, compared with 5 when ranked by rating. I counted each title once per method, even if it appeared on several lists. This tells me how much of this small catalog each method covered. I haven’t tested which suggestions readers found useful.</p>
+<div class="direction"><h4>Can a reader correct a recommendation?</h4>
+<p>I’d show readers why a book appeared, then let them remove one influence, such as a book they chose for a friend. Could they predict how the list would change and steer it toward their own interests?</p></div>
 <div class="links"><a href="https://nishanadhkl.github.io/book-haven-lab/">Try the book lab ↗</a><a href="https://nishanadhkl.github.io/book-haven-lab/#evaluation">Compare results</a><a href="https://github.com/nishanadhkl/book-haven-lab">Source code ↗</a></div>
 </div></article>
 </section>
@@ -49,9 +51,9 @@
 
 <h2>Research questions</h2>
 <div class="grid">
-<article><h3>Human–computer interaction</h3><p>When someone skims a camera notice, which details do they remember later? I’d like to compare recall after people read the same words in two layouts, one with headings and one without.</p><a href="https://nishanadhkl.github.io/styletry-hci/#/research">Proposed pilot</a></article>
-<article><h3>Usable privacy and security</h3><p>After someone stops the camera, what do they expect to happen the next time the site opens? I’d like to understand how people distinguish a stopped stream from permission that the browser may remember.</p><a href="https://nishanadhkl.github.io/styletry-hci/#/privacy">StyleTry privacy controls</a></article>
-<article><h3>Human-centered AI</h3><p>When a jacket lines up neatly on screen, does that make it look as though the software measured the person? I’d like to see whether showing the estimated points helps people judge what a pose model can tell them.</p><a href="https://nishanadhkl.github.io/styletry-hci/#/try/blackTop">Try pose detection</a></article>
+<article><h3>Human–computer interaction</h3><p>When an app asks for more data than someone wants to give, can they still find a way to finish the task? I’m interested in what people try after they decline.</p><a href="https://nishanadhkl.github.io/styletry-hci/#/research">Proposed pilot</a></article>
+<article><h3>Usable privacy and security</h3><p>What do people expect a shared device to remember? I’d like to study how someone checks which sites can still use a sensor after they close a tab.</p><a href="https://nishanadhkl.github.io/styletry-hci/#/privacy">StyleTry privacy controls</a></article>
+<article><h3>Human-centered AI</h3><p>When a system infers a preference or estimates a body position, what helps someone spot an error and decide whether to correct it?</p><a href="https://nishanadhkl.github.io/styletry-hci/#/try/blackTop">Try pose detection</a></article>
 </div>
 </section>
 <section id="background">

@@ -46,3 +46,94 @@ window.addEventListener('pageshow', () => {
   showStage()
   describeScenario()
 })
+
+// Freeze the first scenario while the original controls edit the second.
+const compare = document.querySelector('#compare')
+const inputs = [...document.querySelectorAll('#conditions select')]
+const difference = document.querySelector('#difference')
+let saved = null
+function showDifference() {
+  if (!saved) return
+  const changes = inputs.flatMap((input, i) => saved[i] === input.value ? [] :
+    [input.parentElement.firstChild.textContent + ' changed from ' + saved[i] + ' to ' + input.value + '.'])
+  difference.textContent = changes.join(' ') || 'Both scenarios match. Change a setting above to compare.'
+}
+compare.addEventListener('click', () => {
+  saved = saved ? null : inputs.map(input => input.value)
+  compare.setAttribute('aria-expanded', String(!!saved))
+  compare.textContent = saved ? 'End comparison' : 'Save scenario A and compare'
+  document.querySelector('#baseline p').textContent = document.querySelector('#scenario').textContent
+  for (const node of document.querySelectorAll('#baseline, #current, #difference')) node.hidden = !saved
+  showDifference()
+})
+document.querySelector('#conditions').addEventListener('change', showDifference)
+window.addEventListener('pageshow', showDifference)
+
+const modes = document.querySelector('#modes')
+const ledger = document.querySelector('#ledger')
+let mode, downloaded, permission
+function render(message) {
+  const photo = mode === 'photo'
+  const video = mode === 'video'
+  const active = photo || video || mode === 'sample'
+  const left = mode === 'away'
+  modes.disabled = left
+  for (const input of modes.querySelectorAll('input')) input.checked = input.value === mode
+  document.querySelector('#save').disabled = !photo && mode !== 'sample'
+  document.querySelector('#stop').disabled = !video
+  document.querySelector('#remove').disabled = !photo
+  document.querySelector('#leave').disabled = left
+  const rows = [
+    ['Original photograph', 'Kept', photo ? 'The app uses a copy. The original stays on your device.' : 'App copy cleared. The original stays on your device.'],
+    ['Camera frames', video ? 'Live' : 'Off', video ? 'Each frame replaces the last.' : 'No frames arriving in this example.'],
+    ['Derived pose landmarks', video || photo ? 'In use' : 'Cleared', video || photo ? 'Temporary points guide placement.' : 'Another app could store points independently.'],
+    ['Rendered preview', active ? 'Visible' : 'Cleared', active ? (video ? 'Live overlay.' : photo ? 'Photo with garment.' : 'Mannequin with preset placement.') : 'The display is empty.'],
+    ['Downloaded images', downloaded ? 'Kept' : 'None', downloaded ? 'Saved copies remain outside the app.' : 'Only photo and mannequin previews can be saved here.'],
+    ['Browser permissions', permission ? 'Remembered' : 'Unasked', permission ? 'Duration depends on browser and settings.' : 'No simulated camera grant yet.']
+  ]
+  ledger.replaceChildren()
+  for (const [name, state, detail] of rows) {
+    const term = document.createElement('dt')
+    const description = document.createElement('dd')
+    const label = document.createElement('strong')
+    term.textContent = name
+    label.textContent = state
+    label.dataset.kind = ['Kept', 'Remembered'].includes(state) ? 'retained' :
+      ['In use', 'Live', 'Visible'].includes(state) ? 'active' : 'inactive'
+    description.append(label, ' ', detail)
+    ledger.append(term, description)
+  }
+  document.querySelector('#event').textContent = message +
+    (downloaded ? ' Saved copies remain.' : '') +
+    (permission && !video ? ' Camera permission remains in this example.' : '')
+}
+function resetExample() {
+  mode = 'photo'
+  downloaded = permission = false
+  render('Photo preview. The app holds a working copy and temporary pose points.')
+}
+modes.addEventListener('change', event => {
+  const before = mode
+  mode = event.target.value
+  if (mode === 'video') permission = true
+  const previous = {video:'Capture stopped and live points cleared. ', photo:'Previous photo and points cleared. ', sample:'Mannequin cleared. '}
+  const next = {video:'Simulated camera on. New points follow each frame.', photo:'New photo and points loaded.', sample:'Mannequin on. No personal pose points in use.'}
+  render((previous[before] || '') + next[mode])
+})
+document.querySelector('#save').onclick = () => {
+  downloaded = true
+  render('Simulated download of the rendered image. No file was created.')
+}
+for (const [id, message] of [
+  ['remove', 'Photo copy, points and preview cleared. The original stays on your device.'],
+  ['stop', 'Capture stopped. This example also clears the points and display.'],
+  ['leave', 'You left. Temporary data cleared. Reset to try a new session.']
+]) {
+  document.getElementById(id).onclick = () => {
+    mode = id === 'leave' ? 'away' : 'idle'
+    render(message)
+    document.querySelector(id === 'leave' ? '#reset' : '#modes input').focus()
+  }
+}
+document.querySelector('#reset').onclick = resetExample
+resetExample()
